@@ -134,6 +134,22 @@
     font-weight:900;font-size:14px;text-decoration:none}
   .src a:hover{text-decoration:underline}
 
+  .review{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+  .review[hidden]{display:none}
+  .review-note{margin:0;font-size:13px;color:var(--muted)}
+  .review-status{margin:0;font-size:14px;color:var(--muted)}
+  .review-list{display:flex;flex-direction:column;gap:10px}
+  .review-item{background:var(--surface2);border-radius:12px;padding:12px 14px}
+  .review-meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .review-body{margin:6px 0 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .review-item a{display:inline-flex;align-items:center;min-height:36px;color:var(--teal);
+    font-weight:900;font-size:13px;text-decoration:none}
+  .review-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .review-actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;
+    border-radius:999px;font-weight:900;font-size:14px;text-decoration:none}
+  .review-actions a.primary{background:var(--teal);color:var(--teal-ink)}
+  .review-actions a.ghost{background:var(--surface);border:1.5px solid var(--teal);color:var(--teal)}
+
   .empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
   .empty.show{display:block}
   .empty button{min-height:44px;padding:10px 22px;border-radius:999px;border:0;
@@ -154,7 +170,7 @@
   <div class="rings" aria-hidden="true"></div>
   <div class="wrap">
     <h1>札幌で<span class="accent">授乳できる場所</span>一覧</h1>
-    <p class="lead">札幌市内10区の授乳室・ベビールーム<strong>247施設</strong>を、各施設や札幌市の公式情報をもとにまとめました（2026年12月13日確認）。札幌市公式一覧314件のうち授乳スペースがある182件（児童会館104館を含む）をすべて収録し、商業施設・観光施設とコープさっぽろのトドックステーション10か所も合わせています。区・種類・設備で絞り込めて、<strong>地図でも見られます</strong>。「現在地を表示」を押すと、地図に現在地が出て、施設が近い順に並びます。児童会館などは常設ではなく、子育てサロン実施時や職員への声かけで使える場所が多いので、各カードの案内をご確認ください。</p>
+    <p class="lead">札幌市内10区の授乳室・ベビールーム<strong>247施設</strong>を、各施設や札幌市の公式情報をもとにまとめました（2026年12月13日確認）。札幌市公式一覧314件のうち授乳スペースがある182件（児童会館104館を含む）をすべて収録し、商業施設・観光施設とコープさっぽろのトドックステーション10か所も合わせています。区・種類・設備で絞り込めて、<strong>地図でも見られます</strong>。「現在地を表示」を押すと、地図に現在地が出て、施設が近い順に並びます。児童会館などは常設ではなく、子育てサロン実施時や職員への声かけで使える場所が多いので、各カードの案内をご確認ください。各カードの<strong>「口コミ」</strong>から、使ってみた感想をGitHubで投稿・閲覧できます。</p>
     <div class="quick">
       <span>よく使う場所から：</span>
       <button type="button" data-q="札幌駅">札幌駅まわり</button>
@@ -229,6 +245,7 @@
       <li><strong>児童会館104館</strong>は、専用の授乳室ではなくクラブ室などを授乳スペースとして使う形が中心です。子育てサロン実施時は常設、それ以外は職員への声かけが必要です。開館は8:45〜18:00、日曜・祝日・年末年始休館が基本で、使用済みおむつは持ち帰りです。</li>
       <li><strong>トドックステーション</strong>は入場無料で飲食・持ち込みができますが、拠点によって日曜休館や土曜の短縮営業があります。各カードの利用時間をご確認ください。</li>
       <li>札幌市子育てサイトの公式一覧「<a href="https://kosodate.city.sapporo.jp/institusion/gyoseikikan/omutsujunyu/index.html" target="_blank" rel="noopener">オムツ替え・授乳スペースがある施設</a>」314件のうち、授乳スペースがある182件はこのページに収録しています。おむつ替えのみの施設は公式一覧でご確認ください。</li>
+      <li><strong>口コミについて</strong>：各施設の口コミは、GitHubの公開リポジトリ「<a href="https://github.com/yuuki1117/nursing-rooms" target="_blank" rel="noopener">yuuki1117/nursing-rooms</a>」のIssueで受け付けています。投稿にはGitHubアカウントが必要で、投稿内容は誰でも見られます。個人が特定できる情報は書かないでください。不適切な投稿は、管理人がGitHub上で削除したり、Issueを閉じて非表示にしたりすることがあります（閉じた・削除した口コミはこのページにも表示されません）。すべての口コミは<a href="https://github.com/yuuki1117/nursing-rooms/issues?q=is%3Aissue+is%3Aopen+%E3%80%90%E5%8F%A3%E3%82%B3%E3%83%9F%E3%80%91" target="_blank" rel="noopener">GitHubの口コミ一覧</a>でも見られます。</li>
     </ul>
   </section>
   <footer>情報は2026年12月13日時点の各公式サイト等の記載に基づきます</footer>
@@ -1338,6 +1355,176 @@ function distBadge(f){
   return el("span","badge dist","現在地から" + formatDistance(distanceKm(currentLoc, f)));
 }
 
+/* ---- 口コミ（GitHub Issue） ----
+   1件の口コミ = GitHubのIssue 1件。タイトルは「【口コミ】施設名」で統一し、
+   このページでは開いている（open）Issueだけを表示する。
+   管理人がGitHub上でIssueを削除・クローズすると、ここにも表示されなくなる。 */
+var GITHUB_REPO = "https://github.com/yuuki1117/nursing-rooms";
+var REVIEW_PREFIX = "【口コミ】";
+var reviewsByName = null;   // 施設名 -> Issue配列（新しい順）。未取得は null
+var reviewsPromise = null;
+var reviewsFailed = false;
+
+function reviewTitle(f){ return REVIEW_PREFIX + f.name; }
+function newReviewUrl(f){
+  var body = [
+    "施設：" + f.name + "（" + f.ward + "）",
+    "",
+    "利用した時期：",
+    "",
+    "良かった点：",
+    "",
+    "気になった点・注意点：",
+    "",
+    "（タイトルは変えずに投稿してください。個人が特定できる情報は書かないでください。投稿は公開され、不適切な投稿は管理人が削除・非表示にすることがあります）"
+  ].join("\n");
+  return GITHUB_REPO + "/issues/new?title=" + encodeURIComponent(reviewTitle(f)) +
+    "&body=" + encodeURIComponent(body) + "&labels=" + encodeURIComponent("口コミ");
+}
+function reviewListUrl(f){
+  return GITHUB_REPO + "/issues?q=" +
+    encodeURIComponent('is:issue is:open in:title "' + reviewTitle(f) + '"');
+}
+function reviewCount(f){
+  return reviewsByName && reviewsByName[f.name] ? reviewsByName[f.name].length : 0;
+}
+function reviewButtonLabel(f){
+  if(!reviewsByName) return "口コミを見る・書く";
+  var n = reviewCount(f);
+  return n ? "口コミ " + n + "件" : "口コミを書く";
+}
+function updateReviewButtons(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-review-name]"), function(b){
+    var name = b.getAttribute("data-review-name");
+    var f = null;
+    for(var i = 0; i < FACILITIES.length; i++){
+      if(FACILITIES[i].name === name){ f = FACILITIES[i]; break; }
+    }
+    if(f) b.textContent = reviewButtonLabel(f);
+  });
+}
+function loadReviews(){
+  if(reviewsByName) return Promise.resolve(reviewsByName);
+  if(reviewsPromise) return reviewsPromise;
+  if(typeof fetch !== "function"){ reviewsFailed = true; return Promise.resolve(null); }
+  var api = "https://api.github.com/repos/yuuki1117/nursing-rooms/issues?state=open&per_page=100&page=";
+  var collected = [];
+  function fetchPage(page){
+    return fetch(api + page, {headers:{"Accept":"application/vnd.github+json"}})
+      .then(function(res){
+        if(!res.ok) throw new Error("GitHub API " + res.status);
+        return res.json();
+      })
+      .then(function(items){
+        if(!Array.isArray(items)) throw new Error("unexpected response");
+        collected = collected.concat(items);
+        if(items.length === 100 && page < 5) return fetchPage(page + 1);
+        return collected;
+      });
+  }
+  reviewsPromise = fetchPage(1).then(function(items){
+    var byName = {};
+    items.forEach(function(issue){
+      if(issue.pull_request || !issue.title) return;
+      if(issue.title.indexOf(REVIEW_PREFIX) !== 0) return;
+      var rest = issue.title.slice(REVIEW_PREFIX.length).trim();
+      var match = null;
+      FACILITIES.forEach(function(f){
+        if(rest === f.name || rest.indexOf(f.name + " ") === 0 ||
+           rest.indexOf(f.name + "（") === 0 || rest.indexOf(f.name + "-") === 0){
+          if(!match || f.name.length > match.name.length) match = f;
+        }
+      });
+      if(!match) return;
+      if(!byName[match.name]) byName[match.name] = [];
+      byName[match.name].push(issue);
+    });
+    reviewsByName = byName;
+    reviewsFailed = false;
+    updateReviewButtons();
+    return byName;
+  }).catch(function(){
+    reviewsFailed = true;
+    reviewsPromise = null;   // 次に口コミを開いたときに再試行できるようにする
+    return null;
+  });
+  return reviewsPromise;
+}
+function cleanReviewBody(body){
+  if(!body) return "";
+  return body.split("\n").filter(function(line){
+    var t = line.trim();
+    return t.indexOf("施設：") !== 0 && t.indexOf("（タイトルは変えずに") !== 0;
+  }).join("\n").trim();
+}
+function fillReviewList(f, listBox){
+  listBox.innerHTML = "";
+  if(reviewsFailed || !reviewsByName){
+    listBox.appendChild(el("p","review-status",
+      "この画面では口コミを読み込めませんでした。下の「GitHubで口コミ一覧を見る」からご覧ください。投稿ボタンはそのまま使えます。"));
+    return;
+  }
+  var items = reviewsByName[f.name] || [];
+  if(!items.length){
+    listBox.appendChild(el("p","review-status",
+      "まだ口コミはありません。使ってみた感想を、最初の口コミとして投稿できます。"));
+    return;
+  }
+  items.forEach(function(issue){
+    var item = el("div","review-item");
+    var meta = el("div","review-meta");
+    meta.appendChild(el("span",null,
+      issue.user && issue.user.login ? issue.user.login + " さん" : "投稿者"));
+    if(issue.created_at){
+      var d = new Date(issue.created_at);
+      if(!isNaN(d)) meta.appendChild(el("span",null,
+        d.toLocaleDateString("ja-JP", {year:"numeric", month:"long", day:"numeric"})));
+    }
+    if(issue.comments) meta.appendChild(el("span",null,"コメント " + issue.comments + "件"));
+    item.appendChild(meta);
+    var text = cleanReviewBody(issue.body);
+    item.appendChild(el("p","review-body", text || "（本文なし）"));
+    var link = el("a",null,"GitHubで見る・コメントする ↗");
+    link.href = issue.html_url; link.target = "_blank"; link.rel = "noopener";
+    item.appendChild(link);
+    listBox.appendChild(item);
+  });
+}
+function makeReviewToggle(f, card, cls){
+  var btn = el("button", cls, reviewButtonLabel(f));
+  btn.type = "button";
+  btn.setAttribute("data-review-name", f.name);
+  btn.setAttribute("aria-expanded","false");
+  btn.setAttribute("aria-label", f.name + "の口コミを見る・書く");
+  var panel = null;
+  btn.addEventListener("click", function(){
+    if(!panel){
+      panel = el("div","review");
+      panel.appendChild(el("p","review-note",
+        "口コミはGitHubで受け付けています。投稿にはGitHubアカウントが必要で、内容は公開されます。" +
+        "個人が特定できる情報は書かないでください。不適切な投稿は管理人が削除したり、閉じて非表示にしたりすることがあります。"));
+      var listBox = el("div","review-list");
+      listBox.appendChild(el("p","review-status","口コミを読み込んでいます…"));
+      panel.appendChild(listBox);
+      var actions = el("div","review-actions");
+      var post = el("a","primary","口コミを投稿する ↗");
+      post.href = newReviewUrl(f); post.target = "_blank"; post.rel = "noopener";
+      actions.appendChild(post);
+      var list = el("a","ghost","GitHubで口コミ一覧を見る ↗");
+      list.href = reviewListUrl(f); list.target = "_blank"; list.rel = "noopener";
+      actions.appendChild(list);
+      panel.appendChild(actions);
+      panel.hidden = true;
+      card.appendChild(panel);
+      loadReviews().then(function(){ fillReviewList(f, listBox); });
+    }
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  return btn;
+}
+
 function render(){
   var grid = document.getElementById("grid");
   grid.innerHTML = "";
@@ -1381,6 +1568,7 @@ function render(){
       }
     });
     src.appendChild(mapBtn);
+    src.appendChild(makeReviewToggle(f, card, null));
     card.appendChild(src);
     grid.appendChild(card);
   });
@@ -1616,6 +1804,7 @@ function showDetail(idx){
     }
   });
   actions.appendChild(toList);
+  actions.appendChild(makeReviewToggle(f, card, "ghost"));
   card.appendChild(actions);
   box.appendChild(card);
 }
@@ -1631,6 +1820,7 @@ if(window.matchMedia){
 }
 
 render();
+loadReviews();   // 口コミ件数をボタンに表示するため先に取得（失敗しても投稿・閲覧リンクは使える）
 </script>
 </body>
 </html>
